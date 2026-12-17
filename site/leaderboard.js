@@ -221,7 +221,7 @@
     if (!response.ok) throw Error("HTTP " + response.status);
     return response.json();
   }).then((data) => {
-    if (!data || !Array.isArray(data.rows)) throw Error("Invalid leaderboard data");
+    if (!data || !Array.isArray(data.rows)) throw Error("Invalid results data");
     state.rows = data.rows;
     try { sessionStorage.setItem("hammerdb-leaderboard-v1",JSON.stringify({at:Date.now(),rows:data.rows})); } catch (e) {}
     const dbCount = new Set(state.rows.map((r) => r.database_display || r.database)).size;
@@ -233,7 +233,7 @@
     $("load-status").hidden = true;
     render();
   }).catch((error) => {
-    $("load-status").textContent = "Unable to load leaderboard data (" + error.message + "). Check site/leaderboard.json.";
+    $("load-status").textContent = "Unable to load community results (" + error.message + "). Please try again.";
     $("filter-count").textContent = "Data unavailable";
   });
 })();

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>Add comments · HammerDB Benchmark Leaderboard</title>
+  <title>Add comments · HammerDB Community Results</title>
   <script>
     (() => {
       let preference="system";
@@ -63,7 +63,7 @@
 </head>
 <body>
 <header class="topbar"><div class="topbar-inner"><div class="topbar-actions">
-  <a class="nav-link" href="index.html">← Leaderboard</a>
+  <a class="nav-link" href="index.html">← Community Results</a>
   <label class="theme-control" for="theme-select"><span>Theme</span>
     <select id="theme-select" class="theme-select" aria-label="Colour theme">
       <option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option>
@@ -335,10 +335,10 @@
   }));
   document.querySelectorAll('input[name="classification"]').forEach(r=>r.addEventListener("change",refreshPreview));
   fetch("leaderboard.json",{cache:"force-cache"})
-    .then(r=>{if(!r.ok)throw Error("Leaderboard unavailable (HTTP "+r.status+")");return r.json();})
+    .then(r=>{if(!r.ok)throw Error("Community Results unavailable (HTTP "+r.status+")");return r.json();})
     .then(data=>{
       row=Array.isArray(data.rows)?data.rows.find(x=>x.jobid===jobid):null;
-      if(!row)throw Error("Result not found on this leaderboard.");
+      if(!row)throw Error("Result not found in Community Results.");
       if(!row.submitted_by||!/^[a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?$/i.test(row.submitted_by))
         throw Error("Original GitHub submitter is not recorded; ask a maintainer to establish the result's attribution first.");
       $("result-label").textContent=(row.database_display||row.database||"Database")+" · "+row.benchmark+" · "+row.jobid;
