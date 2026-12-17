@@ -13,7 +13,7 @@
     })();
   </script>
   <meta name="description" content="Community-submitted HammerDB benchmark results, including reproducibility details, GitHub submitters and declared workload configurations.">
-  <title>HammerDB · Community Benchmark Leaderboard</title>
+  <title>HammerDB Community Results</title>
   <script src="repository-context.js"></script>
   <script src="repository.js"></script>
   <link rel="stylesheet" href="leaderboard.css">
@@ -36,9 +36,9 @@
           <img class="masthead-hammerdb" src="assets/images/hammerDB-H-logo-FINAL.png" alt="HammerDB">
         </a>
         <div class="masthead-heading">
-          <h1 id="page-title">HammerDB Benchmark Leaderboard</h1>
+          <h1 id="page-title">Community Results</h1>
           <p>Community-submitted TPROC-C and TPROC-H benchmark results</p>
-          <div class="masthead-links"><a href="#leaderboard">View results</a><a href="submit.html">Submit a benchmark</a></div>
+          <div class="masthead-links"><a href="#leaderboard">View results</a><a href="submit.html">Submit Result</a></div>
         </div>
         <a class="masthead-logo-white" href="https://www.tpc.org/" target="_blank" rel="noopener noreferrer" aria-label="TPC website">
           <img class="masthead-tpc" src="assets/images/tpclogo.png" alt="Transaction Processing Performance Council">
@@ -46,7 +46,7 @@
       </div>
       <p class="masthead-note">HammerDB artifacts are best used for directional analysis and configuration learning. They are not designed to provide the same level of methodological control, disclosure depth, or comparability as formal TPC benchmark publications, and cross-system conclusions require full configuration and methodology review.</p>
     </section>
-    <section class="stats-grid" aria-label="Leaderboard summary">
+    <section class="stats-grid" aria-label="Community results summary">
       <div class="stat"><span class="stat-key">Published results</span><strong id="stat-results">—</strong><small>Benchmark artifacts</small></div>
       <div class="stat"><span class="stat-key">Database engines</span><strong id="stat-dbs">—</strong><small>Represented in results</small></div>
       <div class="stat"><span class="stat-key">GitHub submitters</span><strong id="stat-submitters">—</strong><small>Linked to contributions</small></div>
@@ -64,7 +64,7 @@
         <label><span class="filter-label">WORKLOAD PROFILE</span><select id="workload-filter"><option value="all">All configurations</option><option value="cpu-intensive">CPU-intensive</option><option value="io-intensive">I/O-intensive</option><option value="unclassified">Not classified</option></select></label>
         <label><span class="filter-label">ORDER</span><select id="sort-filter"><option value="performance">By performance</option><option value="recent">Newest first</option></select></label>
       </div>
-      <div id="load-status" class="load-status" role="status">Loading leaderboard…</div>
+      <div id="load-status" class="load-status" role="status">Loading results…</div>
       <section id="section-tproc-c" class="benchmark-block" hidden aria-labelledby="heading-c"><div class="benchmark-heading"><div><span class="benchmark-kicker">OLTP · TRANSACTION PROCESSING</span><h3 id="heading-c">TPROC-C <span id="count-c" class="heading-count"></span></h3></div><span class="benchmark-unit">Higher NOPM is better</span></div><div id="results-c" class="results-list"></div></section>
       <section id="section-tproc-h" class="benchmark-block" hidden aria-labelledby="heading-h"><div class="benchmark-heading"><div><span class="benchmark-kicker">OLAP · ANALYTICAL QUERIES</span><h3 id="heading-h">TPROC-H <span id="count-h" class="heading-count"></span></h3></div><span class="benchmark-unit">Lower geomean time is better · grouped by scale factor</span></div><div id="results-h" class="results-list"></div></section>
       <div id="no-results" class="no-results" hidden>No results match these filters. Try a different search or workload.</div>

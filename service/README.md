@@ -37,7 +37,7 @@ the TPC form at the existing **HammerDB Ltd-only** Worker.
 
 1. Review the branch as a normal fork PR. The diff must include **no changes
    to `results/`, `submissions/`, `site/leaderboard.json`,
-   `tools/build_leaderboard.py`, leaderboard pages or source repository
+   `tools/build_leaderboard.py`, Community Results pages or source repository
    context**. All TPC community results remain.
 2. If GitHub asks, choose **Approve workflows to run** for the fork PR, then
    check validation is green. Review and merge only when satisfied.

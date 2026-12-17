@@ -123,7 +123,7 @@
       '</p></details>';
   }
 
-  function card(row, rank, topNopm) {
+  function card(row, topNopm) {
     const isC = row.benchmark === "TPROC-C";
     const val = isC ? row.nopm : row.geomean_seconds;
     const unit = isC ? "NOPM" : "s geomean";
@@ -145,7 +145,7 @@
     const sourceLink = safeHttps(row.submission_pr_url);
     return '<article class="result-card" aria-label="' + esc((row.database_display || row.database || "Database") + " result") + '">' +
       badge(row) +
-      '<div class="card-top"><div class="rank-pill">#' + esc(rank) + '</div><div><h4 class="db-title">' + esc(row.database_display || row.database || "Unknown database") +
+      '<div class="card-top"><div><h4 class="db-title">' + esc(row.database_display || row.database || "Unknown database") +
       '</h4><div class="db-subtitle">Release ' + esc(row.release || "not recorded") +
       " · " + esc(row.hdb_version || "HammerDB") + " · " + esc(row.timestamp || "Date unavailable") + "</div></div></div>" +
       '<div class="card-core"><div class="metric-main"><strong>' + fmt(val, isC ? 0 : 4) +
@@ -197,7 +197,7 @@
     $("no-results").hidden = !!visible.length;
     $("count-c").textContent = "(" + c.length + ")";
     $("count-h").textContent = "(" + h.length + ")";
-    $("results-c").innerHTML = c.map((r, i) => card(r, i + 1, topByProfile[r.workload_class || "unclassified"] || 0)).join("");
+    $("results-c").innerHTML = c.map(r => card(r, topByProfile[r.workload_class || "unclassified"] || 0)).join("");
     const hGroups = [];
     const byScale = new Map();
     h.forEach((r) => {
@@ -207,7 +207,7 @@
     });
     Array.from(byScale.entries()).sort((a, b) => Number(a[0] || 0) - Number(b[0] || 0)).forEach(([scale, group]) => {
       hGroups.push('<h4 class="sf-heading">Scale factor ' + esc(scale) + "</h4>" +
-        group.map((r, i) => card(r, i + 1, 0)).join(""));
+        group.map(r => card(r, 0)).join(""));
     });
     $("results-h").innerHTML = hGroups.join("");
     observeReportLinks();
@@ -221,7 +221,7 @@
     if (!response.ok) throw Error("HTTP " + response.status);
     return response.json();
   }).then((data) => {
-    if (!data || !Array.isArray(data.rows)) throw Error("Invalid leaderboard data");
+    if (!data || !Array.isArray(data.rows)) throw Error("Invalid results data");
     state.rows = data.rows;
     try { sessionStorage.setItem("hammerdb-leaderboard-v1",JSON.stringify({at:Date.now(),rows:data.rows})); } catch (e) {}
     const dbCount = new Set(state.rows.map((r) => r.database_display || r.database)).size;
@@ -233,7 +233,7 @@
     $("load-status").hidden = true;
     render();
   }).catch((error) => {
-    $("load-status").textContent = "Unable to load leaderboard data (" + error.message + "). Check site/leaderboard.json.";
+    $("load-status").textContent = "Unable to load community results (" + error.message + "). Please try again.";
     $("filter-count").textContent = "Data unavailable";
   });
 })();

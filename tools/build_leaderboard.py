@@ -256,7 +256,7 @@ def _write_json(rows: list[dict]) -> None:
     SITE_ROOT.mkdir(parents=True, exist_ok=True)
     payload = {
         "generated_at_utc": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
-        "title": "HammerDB Community Benchmark Leaderboard",
+        "title": "HammerDB Community Results",
         "disclaimer": [
             "Community-submitted HammerDB results",
             "Unaudited; not official TPC benchmark results",

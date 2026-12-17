@@ -1,10 +1,10 @@
-# HammerDB Community Benchmark Results
+# HammerDB Community Results
 
-This repository publishes community-submitted HammerDB benchmark result artifacts and the leaderboard. Submissions and later comments are reviewed through GitHub pull requests. The artifacts are unaudited community results, not official TPC benchmark results.
+This repository publishes benchmark result artifacts submitted by the HammerDB community. Submissions and later comments are reviewed through GitHub pull requests. The artifacts are unaudited community results, not official TPC benchmark results.
 
-## Leaderboard
+## Community Results
 
-The modernised leaderboard has dark/light themes, gradient performance cards, a search and filters, TPROC-C NOPM/TPM, TPROC-H query-time results, system configuration and a detailed report for every result.
+The Community Results page has dark/light themes, gradient performance cards, a search and filters, TPROC-C NOPM/TPM, TPROC-H query-time results, system configuration and a detailed report for every result.
 
 Every result identifies the GitHub submitter where provenance is known. For the existing upstream submissions, original accepted pull requests are recorded in `submissions/legacy-attribution.json`. Future submissions may include company name, HTTPS logo URL, company description and a narrative about the test.
 
@@ -26,7 +26,7 @@ The submission flow preserves the original result fields (`job`, `benchmark_conf
 
 The browser form is at `site/annotate.html?jobid=<id>`. It also accepts an optional public HTTPS logo URL and company description; measured result artifacts remain unchanged.
 
-Annotations are stored **separately** in `submissions/annotations/<jobid>.json`. They are rendered by the leaderboard build and never alter the original JSON result artifact. Historical upstream PR descriptions are recorded in `submissions/legacy-attribution.json` and shown separately as **Original PR notes**, not as new comments from the submitter.
+Annotations are stored **separately** in `submissions/annotations/<jobid>.json`. They are rendered when the results site is built and never alter the original JSON result artifact. Historical upstream PR descriptions are recorded in `submissions/legacy-attribution.json` and shown separately as **Original PR notes**, not as new comments from the submitter.
 
 The GitHub editor link is determined by the deployment environment:
 - The publishing workflow configures links for the repository and branch that hosts the deployed site.
