@@ -7,7 +7,7 @@ const path = require("node:path");
 
 const leaderboard = fs.readFileSync(path.join(__dirname, "../site/leaderboard.js"), "utf8");
 
-async function render(description) {
+async function render(description, extraRows = []) {
   const nodes = new Map();
   function get(id) {
     if (!nodes.has(id)) {
@@ -34,7 +34,7 @@ async function render(description) {
   const context = {window: {}, document, navigator: {},
     localStorage: {getItem: () => null, removeItem() {}, setItem() {}},
     sessionStorage: {setItem() {}}, URL, location: {href: "https://tpc-council.github.io/hammerdb-results/"},
-    fetch: async () => ({ok: true, json: async () => ({rows: [row]})})};
+    fetch: async () => ({ok: true, json: async () => ({rows: [row, ...extraRows]})})};
   vm.runInNewContext(leaderboard, context, {filename: "site/leaderboard.js"});
   await new Promise(setImmediate);
   await new Promise(setImmediate);
@@ -66,4 +66,17 @@ test("collapsed commentary remains searchable", async () => {
   get("search-input").listeners.get("input")();
   assert.match(get("results-c").innerHTML, /Test details/);
   assert.match(get("filter-count").textContent, /1 of 1 results/);
+});
+
+test("cards show performance without numbered ranks for either benchmark", async () => {
+  const {html, get} = await render("", [
+    {benchmark: "TPROC-C", database: "FastC", nopm: 5306740, workload_class: "cpu-intensive"},
+    {benchmark: "TPROC-H", database: "SlowH", scale_factor: 10, geomean_seconds: 12},
+    {benchmark: "TPROC-H", database: "FastH", scale_factor: 10, geomean_seconds: 6}
+  ]);
+  const queries = get("results-h").innerHTML;
+  assert.doesNotMatch(html + queries, /rank-pill|>#\d+</);
+  assert.match(html, /FastC.*MariaDB/s);
+  assert.match(html, /width:100\.0%.*width:50\.0%/s);
+  assert.match(queries, /FastH.*SlowH/s);
 });
