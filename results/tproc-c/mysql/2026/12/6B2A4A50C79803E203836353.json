@@ -1,0 +1,234 @@
+{
+  "schema": "hammerdb-job-report-v1",
+  "description": "HammerDB benchmark result artifact. Machine-readable data, report_hints and analysis_hints are included for reproducible reporting, summary tables and chart generation.",
+  "artifact": {
+    "type": "hammerdb-result-json",
+    "schema": "hammerdb-job-report-v1",
+    "source": "HammerDB",
+    "generated_by": "HammerDB jobs summaryjson",
+    "visibility": "public",
+    "redacted": true
+  },
+  "disclaimer": {
+    "result_type": "HammerDB result artifact",
+    "audited": false,
+    "text": "This is a HammerDB result artifact. HammerDB TPROC-C and TPROC-H workloads are derived from the TPC-C and TPC-H specifications respectively. This result is not audited by the TPC-Council and is not a TPC result.",
+    "tpc_trademarks": "TPC-C, tpmC, TPC-H and QphH are trademarks of the Transaction Processing Performance Council. Unauthorised and unaudited use of official TPC result trademarks is not permitted.",
+    "hammerdb_copyright": "HammerDB is open source software distributed under the GNU General Public License (GPL). HammerDB source code, TPROC-C and TPROC-H workload implementations, documentation and related materials are copyright HammerDB Ltd. NOPM, TPROC-C and TPROC-H are HammerDB benchmark terminology.",
+    "learn_more_tpc": "https://www.tpc.org/",
+    "learn_more_hammerdb": "https://www.hammerdb.com/"
+  },
+  "report_hints": {
+    "title": "MySQL TPROC-C Benchmark Report",
+    "intended_use": "Use this JSON to generate benchmark reports, summary tables, charts and public result artifact pages.",
+    "primary_result_metrics": [
+      "NOPM",
+      "TPM"
+    ],
+    "recommended_charts": [
+      {
+        "title": "MySQL TPROC-C Result",
+        "chart_type": "bar",
+        "data_path": "result.chart_data",
+        "x": "metric",
+        "y": "value"
+      },
+      {
+        "title": "MySQL TPROC-C Transaction Count",
+        "chart_type": "line",
+        "data_path": "transaction_count.series[].points",
+        "x": "timestamp",
+        "y": "value"
+      },
+      {
+        "title": "MySQL TPROC-C Response Times",
+        "chart_type": "boxplot",
+        "data_path": "response_times.rows",
+        "category": "name",
+        "values": [
+          "p25_ms",
+          "p50_ms",
+          "p75_ms",
+          "p95_ms",
+          "p99_ms"
+        ]
+      },
+      {
+        "title": "MySQL CPU %",
+        "chart_type": "line",
+        "data_path": "metrics.cpu_percent",
+        "x": "timestamp",
+        "y_series": [
+          "usr_pct",
+          "sys_pct",
+          "irq_pct",
+          "idle_pct"
+        ]
+      },
+      {
+        "title": "MySQL IOPS",
+        "chart_type": "line",
+        "data_path": "metrics.iops",
+        "x": "timestamp",
+        "y": "value"
+      },
+      {
+        "title": "MySQL MB/s",
+        "chart_type": "line",
+        "data_path": "metrics.mbps",
+        "x": "timestamp",
+        "y": "value"
+      }
+    ],
+    "notes": [
+      "For TPROC-C, final low transaction_count values may be the end-of-test shutdown tail rather than steady-state throughput.",
+      "Use database_display for human-readable report headings and database for HammerDB internal identifiers."
+    ]
+  },
+  "analysis_hints": {
+    "active_window": {
+      "available": false,
+      "note": "No active TPROC-C transaction-count window could be inferred."
+    },
+    "shutdown_tail": {
+      "present": false,
+      "threshold": 1000,
+      "note": "Repeated low transaction_count, IOPS and MB/s values after active_window.end are usually the end-of-test shutdown tail and should normally be excluded from charts and summaries."
+    }
+  },
+  "job": {
+    "jobid": "6B2A4A50C79803E203836353",
+    "hdb_version": "v6.1.1",
+    "database": "MySQL",
+    "database_display": "MySQL",
+    "release": "8.4.13",
+    "benchmark": "TPROC-C",
+    "timestamp": "2026-12-22 10:00:48"
+  },
+  "benchmark_config": {
+    "warehouses": 20,
+    "virtual_users": 8,
+    "rampup_minutes": 1,
+    "duration_minutes": 3
+  },
+  "system": {
+    "available": false,
+    "message": "Jobid has no system data"
+  },
+  "result": {
+    "type": "tproc_c_result",
+    "database_display": "MySQL",
+    "active_virtual_users": 8,
+    "nopm": 6955,
+    "tpm": 16070,
+    "chart_data": [
+      {
+        "metric": "NOPM",
+        "value": 6955
+      },
+      {
+        "metric": "TPM",
+        "value": 16070
+      }
+    ]
+  },
+  "transaction_count": {
+    "available": false,
+    "series": []
+  },
+  "response_times": {
+    "type": "boxplot",
+    "unit": "milliseconds",
+    "rows": [
+      {
+        "name": "NEWORD",
+        "elapsed_ms": 240068.5,
+        "calls": 27772,
+        "min_ms": 4.085,
+        "avg_ms": 33.521,
+        "max_ms": 186.58,
+        "total_ms": 930942.613,
+        "p99_ms": 75.145,
+        "p95_ms": 54.816,
+        "p75_ms": 36.192,
+        "p50_ms": 31.418,
+        "p25_ms": 27.787,
+        "sd": 11.439,
+        "ratio_pct": 48.473
+      },
+      {
+        "name": "PAYMENT",
+        "elapsed_ms": 240068.5,
+        "calls": 27521,
+        "min_ms": 3.485,
+        "avg_ms": 31.564,
+        "max_ms": 145.086,
+        "total_ms": 868686.42,
+        "p99_ms": 72.334,
+        "p95_ms": 51.992,
+        "p75_ms": 34.706,
+        "p50_ms": 30.31,
+        "p25_ms": 26.216,
+        "sd": 11.156,
+        "ratio_pct": 45.231
+      },
+      {
+        "name": "DELIVERY",
+        "elapsed_ms": 240068.5,
+        "calls": 2758,
+        "min_ms": 19.615,
+        "avg_ms": 37.055,
+        "max_ms": 187.598,
+        "total_ms": 102197.67,
+        "p99_ms": 93.948,
+        "p95_ms": 60.007,
+        "p75_ms": 38.415,
+        "p50_ms": 33.553,
+        "p25_ms": 30.224,
+        "sd": 13.968,
+        "ratio_pct": 5.321
+      },
+      {
+        "name": "OSTAT",
+        "elapsed_ms": 240068.5,
+        "calls": 2830,
+        "min_ms": 0.438,
+        "avg_ms": 3.667,
+        "max_ms": 77.411,
+        "total_ms": 10376.347,
+        "p99_ms": 24.03,
+        "p95_ms": 12.424,
+        "p75_ms": 4.5,
+        "p50_ms": 1.785,
+        "p25_ms": 1.052,
+        "sd": 4.765,
+        "ratio_pct": 0.54
+      },
+      {
+        "name": "SLEV",
+        "elapsed_ms": 240068.5,
+        "calls": 2859,
+        "min_ms": 0.773,
+        "avg_ms": 2.371,
+        "max_ms": 165.832,
+        "total_ms": 6779.872,
+        "p99_ms": 11.024,
+        "p95_ms": 2.307,
+        "p75_ms": 1.567,
+        "p50_ms": 1.352,
+        "p25_ms": 1.263,
+        "sd": 10.066,
+        "ratio_pct": 0.353
+      }
+    ]
+  },
+  "metrics": {
+    "available": false,
+    "cpu_percent": [],
+    "iops": [],
+    "mbps": []
+  },
+  "submission": {
+    "github_username": "DanielChernov7"
+  }
+}
