@@ -1,0 +1,234 @@
+{
+  "schema": "hammerdb-job-report-v1",
+  "description": "HammerDB benchmark result artifact. Machine-readable data, report_hints and analysis_hints are included for reproducible reporting, summary tables and chart generation.",
+  "artifact": {
+    "type": "hammerdb-result-json",
+    "schema": "hammerdb-job-report-v1",
+    "source": "HammerDB",
+    "generated_by": "HammerDB jobs summaryjson",
+    "visibility": "public",
+    "redacted": true
+  },
+  "disclaimer": {
+    "result_type": "HammerDB result artifact",
+    "audited": false,
+    "text": "This is a HammerDB result artifact. HammerDB TPROC-C and TPROC-H workloads are derived from the TPC-C and TPC-H specifications respectively. This result is not audited by the TPC-Council and is not a TPC result.",
+    "tpc_trademarks": "TPC-C, tpmC, TPC-H and QphH are trademarks of the Transaction Processing Performance Council. Unauthorised and unaudited use of official TPC result trademarks is not permitted.",
+    "hammerdb_copyright": "HammerDB is open source software distributed under the GNU General Public License (GPL). HammerDB source code, TPROC-C and TPROC-H workload implementations, documentation and related materials are copyright HammerDB Ltd. NOPM, TPROC-C and TPROC-H are HammerDB benchmark terminology.",
+    "learn_more_tpc": "https://www.tpc.org/",
+    "learn_more_hammerdb": "https://www.hammerdb.com/"
+  },
+  "report_hints": {
+    "title": "MariaDB TPROC-C Benchmark Report",
+    "intended_use": "Use this JSON to generate benchmark reports, summary tables, charts and public result artifact pages.",
+    "primary_result_metrics": [
+      "NOPM",
+      "TPM"
+    ],
+    "recommended_charts": [
+      {
+        "title": "MariaDB TPROC-C Result",
+        "chart_type": "bar",
+        "data_path": "result.chart_data",
+        "x": "metric",
+        "y": "value"
+      },
+      {
+        "title": "MariaDB TPROC-C Transaction Count",
+        "chart_type": "line",
+        "data_path": "transaction_count.series[].points",
+        "x": "timestamp",
+        "y": "value"
+      },
+      {
+        "title": "MariaDB TPROC-C Response Times",
+        "chart_type": "boxplot",
+        "data_path": "response_times.rows",
+        "category": "name",
+        "values": [
+          "p25_ms",
+          "p50_ms",
+          "p75_ms",
+          "p95_ms",
+          "p99_ms"
+        ]
+      },
+      {
+        "title": "MariaDB CPU %",
+        "chart_type": "line",
+        "data_path": "metrics.cpu_percent",
+        "x": "timestamp",
+        "y_series": [
+          "usr_pct",
+          "sys_pct",
+          "irq_pct",
+          "idle_pct"
+        ]
+      },
+      {
+        "title": "MariaDB IOPS",
+        "chart_type": "line",
+        "data_path": "metrics.iops",
+        "x": "timestamp",
+        "y": "value"
+      },
+      {
+        "title": "MariaDB MB/s",
+        "chart_type": "line",
+        "data_path": "metrics.mbps",
+        "x": "timestamp",
+        "y": "value"
+      }
+    ],
+    "notes": [
+      "For TPROC-C, final low transaction_count values may be the end-of-test shutdown tail rather than steady-state throughput.",
+      "Use database_display for human-readable report headings and database for HammerDB internal identifiers."
+    ]
+  },
+  "analysis_hints": {
+    "active_window": {
+      "available": false,
+      "note": "No active TPROC-C transaction-count window could be inferred."
+    },
+    "shutdown_tail": {
+      "present": false,
+      "threshold": 1000,
+      "note": "Repeated low transaction_count, IOPS and MB/s values after active_window.end are usually the end-of-test shutdown tail and should normally be excluded from charts and summaries."
+    }
+  },
+  "job": {
+    "jobid": "6B2A44FEBB3D03E203832353",
+    "hdb_version": "v6.1.1",
+    "database": "MariaDB",
+    "database_display": "MariaDB",
+    "release": "11.4.14",
+    "benchmark": "TPROC-C",
+    "timestamp": "2026-12-22 09:38:06"
+  },
+  "benchmark_config": {
+    "warehouses": 20,
+    "virtual_users": 8,
+    "rampup_minutes": 1,
+    "duration_minutes": 3
+  },
+  "system": {
+    "available": false,
+    "message": "Jobid has no system data"
+  },
+  "result": {
+    "type": "tproc_c_result",
+    "database_display": "MariaDB",
+    "active_virtual_users": 8,
+    "nopm": 33840,
+    "tpm": 78370,
+    "chart_data": [
+      {
+        "metric": "NOPM",
+        "value": 33840
+      },
+      {
+        "metric": "TPM",
+        "value": 78370
+      }
+    ]
+  },
+  "transaction_count": {
+    "available": false,
+    "series": []
+  },
+  "response_times": {
+    "type": "boxplot",
+    "unit": "milliseconds",
+    "rows": [
+      {
+        "name": "NEWORD",
+        "elapsed_ms": 238444.5,
+        "calls": 136925,
+        "min_ms": 0.411,
+        "avg_ms": 6.481,
+        "max_ms": 135.774,
+        "total_ms": 887414.191,
+        "p99_ms": 21.777,
+        "p95_ms": 12.129,
+        "p75_ms": 6.553,
+        "p50_ms": 5.752,
+        "p25_ms": 5.031,
+        "sd": 3.868,
+        "ratio_pct": 46.521
+      },
+      {
+        "name": "PAYMENT",
+        "elapsed_ms": 238444.5,
+        "calls": 136104,
+        "min_ms": 1.791,
+        "avg_ms": 6.432,
+        "max_ms": 136.896,
+        "total_ms": 875466.5,
+        "p99_ms": 21.564,
+        "p95_ms": 12.305,
+        "p75_ms": 6.573,
+        "p50_ms": 5.769,
+        "p25_ms": 5.031,
+        "sd": 4.088,
+        "ratio_pct": 45.895
+      },
+      {
+        "name": "DELIVERY",
+        "elapsed_ms": 238444.5,
+        "calls": 13724,
+        "min_ms": 0.808,
+        "avg_ms": 7.97,
+        "max_ms": 131.65,
+        "total_ms": 109381.381,
+        "p99_ms": 24.498,
+        "p95_ms": 13.972,
+        "p75_ms": 8.406,
+        "p50_ms": 7.177,
+        "p25_ms": 5.837,
+        "sd": 4.552,
+        "ratio_pct": 5.734
+      },
+      {
+        "name": "SLEV",
+        "elapsed_ms": 238444.5,
+        "calls": 13814,
+        "min_ms": 0.535,
+        "avg_ms": 1.182,
+        "max_ms": 42.863,
+        "total_ms": 16334.044,
+        "p99_ms": 2.374,
+        "p95_ms": 1.889,
+        "p75_ms": 1.181,
+        "p50_ms": 1.055,
+        "p25_ms": 0.995,
+        "sd": 0.637,
+        "ratio_pct": 0.856
+      },
+      {
+        "name": "OSTAT",
+        "elapsed_ms": 238444.5,
+        "calls": 13545,
+        "min_ms": 0.303,
+        "avg_ms": 1.008,
+        "max_ms": 35.898,
+        "total_ms": 13647.923,
+        "p99_ms": 2.461,
+        "p95_ms": 1.798,
+        "p75_ms": 1.263,
+        "p50_ms": 0.86,
+        "p25_ms": 0.654,
+        "sd": 0.661,
+        "ratio_pct": 0.715
+      }
+    ]
+  },
+  "metrics": {
+    "available": false,
+    "cpu_percent": [],
+    "iops": [],
+    "mbps": []
+  },
+  "submission": {
+    "github_username": "DanielChernov7"
+  }
+}
